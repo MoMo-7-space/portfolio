@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mo Mo | Junior Frontend Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <!-- Icon များကို အင်တာနက်လိုင်း မကောင်းချိန်/offline မှာပါ အမြဲပေါ်စေရန် Inline SVG များဖြင့် တိုက်ရိုက်ထည့်သွင်းထားပါသည် -->
+    <style>
+        /* =========================================================
+           1. BASE STYLES & PAGE SETUP
+           ========================================================= */
+        /* Document root (html) element အတွက် scroll အပြုအမူ သတ်မှတ်ခြင်း */
+        html {
+            /* Anchor link နှိပ်သည့်အခါ fixed navbar အောက် မကွယ်စေရန် အပေါ်မှ 90px နေရာချန်ခြင်း */
+            scroll-padding-top: 90px;
+            /* Scroll behavior ကို smooth သတ်မှတ်ခြင်း */
+            scroll-behavior: smooth;
+        }
+
+        /* စာမျက်နှာတစ်ခုလုံး (body) ၏ အခြေခံနောက်ခံ၊ စာသားအရောင်နှင့် horizontal overflow ထိန်းချုပ်ခြင်း */
+        body {
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* Horizontal overflow ကို hidden သတ်မှတ်ခြင်း */
+            overflow-x: hidden;
+        }
+
+                                        /* =========================================================
+           2. NAVIGATION BAR (MODERN GLASS FLOATING DOCK)
+           ========================================================= */
+        /* အပေါ်ဘက် မျောနေသော glass-style navigation bar container */
+        .site-navbar {
+            /* Position ကို fixed သတ်မှတ်ခြင်း */
+            position: fixed;
+            /* အပေါ်ဘက်မှ 16px အကွာတွင် ထားခြင်း */
+            top: 16px;
+            /* ဘယ်ဘက်မှ 50% အကွာတွင် ထားခြင်း */
+            left: 50%;
+            /* Transform (translateX(-50%)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateX(-50%);
+            /* အကျယ်ကို 90% သတ်မှတ်ခြင်း */
+            width: 90%;
+            /* အများဆုံး အကျယ်ကို 960px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 960px;
+            /* နောက်ခံအရောင်ကို rgba(255, 255, 255, 0.78) ဟု သတ်မှတ်ခြင်း */
+            background-color: rgba(255, 255, 255, 0.78);
+            /* နောက်ခံပုံ/စာသားများကို blur(16px) ဖြင့် frosted glass blur လုပ်ခြင်း */
+            backdrop-filter: blur(16px);
+            /* Safari/WebKit browser များအတွက် blur(16px) blur သတ်မှတ်ခြင်း */
+            -webkit-backdrop-filter: blur(16px);
+            /* ဘောင်မျဉ်းကို 1px solid rgba(17, 17, 17, 0.08) ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid rgba(17, 17, 17, 0.08);
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* အရိပ် (shadow) ကို 0 10px 30px rgba(0, 0, 0, 0.06) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+            /* Layer ထပ်နေမှု အစီအစဉ် (stacking order) ကို 1030 သတ်မှတ်ခြင်း */
+            z-index: 1030;
+            /* Property ပြောင်းလဲမှုများကို all 0.3s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: all 0.3s ease;
+        }
+
+        /* Navbar အတွင်းပိုင်း content များကို ဘေးတိုက်ညီညာစွာ စီစဉ်သည့် flex wrapper */
+        .site-navbar-inner {
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 8px 10px 8px 22px သတ်မှတ်ခြင်း */
+            padding: 8px 10px 8px 22px;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို space-between သတ်မှတ်ခြင်း */
+            justify-content: space-between;
+            /* Child item များကြား အကွာအဝေးကို 12px သတ်မှတ်ခြင်း */
+            gap: 12px;
+        }
+
+        /* Brand logo ('Mo Mo') link ၏ စာသားနှင့် နေရာချထားမှု */
+        .site-logo {
+            /* Layout display ပုံစံကို inline-flex ဟု သတ်မှတ်ခြင်း */
+            display: inline-flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Child item များကြား အကွာအဝေးကို 8px သတ်မှတ်ခြင်း */
+            gap: 8px;
+            /* စာလုံးအရွယ်အစားကို 1.05rem သတ်မှတ်ခြင်း */
+            font-size: 1.05rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာလုံးတစ်လုံးနှင့်တစ်လုံးကြား အကွာအဝေးကို -0.02em သတ်မှတ်ခြင်း */
+            letter-spacing: -0.02em;
+        }
+
+        /* Logo ဘေးရှိ အဝိုင်းစက်လေး (accent dot) */
+        .site-logo-dot {
+            /* အကျယ်ကို 8px သတ်မှတ်ခြင်း */
+            width: 8px;
+            /* အမြင့်ကို 8px သတ်မှတ်ခြင်း */
+            height: 8px;
+            /* ထောင့်များကို 50% ဖြင့် ကွေးစေခြင်း */
+            border-radius: 50%;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* Layout display ပုံစံကို inline-block ဟု သတ်မှတ်ခြင်း */
+            display: inline-block;
+        }
+
+        /* Navigation menu link စာရင်း (ul) */
+        .site-nav-links {
+            /* List bullet marker ပုံစံကို none သတ်မှတ်ခြင်း */
+            list-style: none;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 သတ်မှတ်ခြင်း */
+            margin: 0;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 သတ်မှတ်ခြင်း */
+            padding: 0;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Child item များကြား အကွာအဝေးကို 4px သတ်မှတ်ခြင်း */
+            gap: 4px;
+        }
+
+        /* Nav link တစ်ခုချင်းစီ၏ စာသားပုံစံ၊ padding နှင့် transition */
+        .site-nav-links a {
+            /* Position ကို relative သတ်မှတ်ခြင်း */
+            position: relative;
+            /* Layout display ပုံစံကို inline-block ဟု သတ်မှတ်ခြင်း */
+            display: inline-block;
+            /* စာသားအရောင်ကို #52525b သတ်မှတ်ခြင်း */
+            color: #52525b;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာလုံးအရွယ်အစားကို 0.88rem သတ်မှတ်ခြင်း */
+            font-size: 0.88rem;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 8px 14px သတ်မှတ်ခြင်း */
+            padding: 8px 14px;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* Property ပြောင်းလဲမှုများကို color 0.2s ease, background-color 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        /* Nav link ပေါ် mouse/pointer တင်ချိန် hover အကျိုးသက်ရောက်မှု */
+        .site-nav-links a:hover {
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* နောက်ခံအရောင်ကို rgba(17, 17, 17, 0.05) ဟု သတ်မှတ်ခြင်း */
+            background-color: rgba(17, 17, 17, 0.05);
+        }
+
+        /* လက်ရှိရောက်နေသော section ၏ active link ပုံစံ */
+        .site-nav-links a.active {
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* နောက်ခံအရောင်ကို rgba(17, 17, 17, 0.08) ဟု သတ်မှတ်ခြင်း */
+            background-color: rgba(17, 17, 17, 0.08);
+            /* စာလုံးအထူကို 600 သတ်မှတ်ခြင်း */
+            font-weight: 600;
+        }
+
+        /* ညာဘက်အစွန်ရှိ 'Let's Talk ↗' primary call-to-action ခလုတ် */
+        .site-nav-cta {
+            /* Layout display ပုံစံကို inline-flex ဟု သတ်မှတ်ခြင်း */
+            display: inline-flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Child item များကြား အကွာအဝေးကို 6px သတ်မှတ်ခြင်း */
+            gap: 6px;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* စာသားအရောင်ကို #ffffff !important သတ်မှတ်ခြင်း */
+            color: #ffffff !important;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာလုံးအရွယ်အစားကို 0.88rem သတ်မှတ်ခြင်း */
+            font-size: 0.88rem;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 9px 18px သတ်မှတ်ခြင်း */
+            padding: 9px 18px;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* Property ပြောင်းလဲမှုများကို transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* CTA button ပေါ် hover တင်ချိန် အရောင်ပြောင်းခြင်းနှင့် အနည်းငယ်ကြွတက်ခြင်း */
+        .site-nav-cta:hover {
+            /* နောက်ခံအရောင်ကို #27272a ဟု သတ်မှတ်ခြင်း */
+            background-color: #27272a;
+            /* Transform (translateY(-1px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-1px);
+            /* အရိပ် (shadow) ကို 0 4px 12px rgba(0, 0, 0, 0.14) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Mobile menu ဖွင့်/ပိတ်ရန် hamburger toggle ခလုတ် (desktop တွင် ဖျောက်ထားသည်) */
+        .nav-toggle-btn {
+            /* Layout display ပုံစံကို none ဟု သတ်မှတ်ခြင်း */
+            display: none;
+            /* အကျယ်ကို 38px သတ်မှတ်ခြင်း */
+            width: 38px;
+            /* အမြင့်ကို 38px သတ်မှတ်ခြင်း */
+            height: 38px;
+            /* ထောင့်များကို 50% ဖြင့် ကွေးစေခြင်း */
+            border-radius: 50%;
+            /* ဘောင်မျဉ်းကို 1px solid rgba(17, 17, 17, 0.1) ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid rgba(17, 17, 17, 0.1);
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* Mouse cursor ပုံစံကို pointer ဖြစ်စေခြင်း */
+            cursor: pointer;
+            /* စာလုံးအရွယ်အစားကို 1rem သတ်မှတ်ခြင်း */
+            font-size: 1rem;
+        }
+
+        /* =========================================================
+           3. HERO SECTION (NO IMAGE - BALANCED CENTERED LAYOUT)
+           ========================================================= */
+        /* ပထမဆုံးမြင်ရမည့် Hero section ၏ ဗဟိုချက် layout နှင့် padding */
+        .hero-section {
+            /* အများဆုံး အကျယ်ကို 900px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 900px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto သတ်မှတ်ခြင်း */
+            margin: 0 auto;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 150px 24px 90px သတ်မှတ်ခြင်း */
+            padding: 50px 24px 90px;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* အနည်းဆုံး အမြင့်ကို 82vh သတ်မှတ်ခြင်း */
+            min-height: 82vh;
+        }
+
+        /* Hero section အတွင်းရှိ စာသား group wrapper */
+        .hero-text {
+            /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+            width: 100%;
+            /* အများဆုံး အကျယ်ကို 720px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 720px;
+        }
+
+        /* Hero section အတွင်းရှိ စာသား group wrapper */
+        .hero-text h1 {
+            /* စာလုံးအရွယ်အစားကို 3.35rem သတ်မှတ်ခြင်း */
+            font-size: 3.35rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 10px သတ်မှတ်ခြင်း */
+            margin-bottom: 10px;
+        }
+
+        /* Hero section အတွင်းရှိ စာသား group wrapper */
+        .hero-text h2 {
+            /* စာလုံးအရွယ်အစားကို 1.65rem သတ်မှတ်ခြင်း */
+            font-size: 1.65rem;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* စာသားအရောင်ကို #222222 သတ်မှတ်ခြင်း */
+            color: #222222;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 24px သတ်မှတ်ခြင်း */
+            margin-bottom: 24px;
+        }
+
+        /* Hero section အတွင်းရှိ စာသား group wrapper */
+        .hero-text p {
+            /* စာလုံးအရွယ်အစားကို 1.22rem သတ်မှတ်ခြင်း */
+            font-size: 1.22rem;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1.75 သတ်မှတ်ခြင်း */
+            line-height: 1.75;
+            /* စာသားအရောင်ကို #333333 သတ်မှတ်ခြင်း */
+            color: #333333;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 36px သတ်မှတ်ခြင်း */
+            margin-bottom: 36px;
+        }
+
+        /* Hero ခလုတ်များကို ဘေးတိုက်ညီညာစွာ စီစဉ်သည့် flex container */
+        .hero-buttons {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* နေရာမလောက်ချိန် item များကို wrap ဖြစ်စေခြင်း */
+            flex-wrap: wrap;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* Child item များကြား အကွာအဝေးကို 18px သတ်မှတ်ခြင်း */
+            gap: 18px;
+        }
+
+        /* Hero section ရှိ pill-shaped ခလုတ်များ */
+        .hero-btn {
+            /* Layout display ပုံစံကို inline-block ဟု သတ်မှတ်ခြင်း */
+            display: inline-block;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* စာသားအရောင်ကို #ffffff !important သတ်မှတ်ခြင်း */
+            color: #ffffff !important;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 13px 36px သတ်မှတ်ခြင်း */
+            padding: 13px 36px;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* စာလုံးအရွယ်အစားကို 1rem သတ်မှတ်ခြင်း */
+            font-size: 1rem;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* ဘောင်မျဉ်းကို 1px solid #111111 ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #111111;
+            /* Property ပြောင်းလဲမှုများကို transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Hero ခလုတ်ပေါ် hover တင်ချိန် ကြွတက်ပြီး shadow ပေါ်စေခြင်း */
+        .hero-btn:hover {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0.88 သတ်မှတ်ခြင်း */
+            opacity: 0.88;
+            /* Transform (translateY(-3px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-3px);
+            /* အရိပ် (shadow) ကို 0 8px 20px rgba(0, 0, 0, 0.12) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* =========================================================
+           4. ABOUT ME SECTION (NO IMAGE - CLEAN CENTERED LAYOUT)
+           ========================================================= */
+        /* About Me section container */
+        .about-section {
+            /* အများဆုံး အကျယ်ကို 820px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 820px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 100px သတ်မှတ်ခြင်း */
+            margin: 0 auto 100px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 32px 24px သတ်မှတ်ခြင်း */
+            padding: 32px 24px;
+        }
+
+        /* About Me စာသားများကို ဗဟိုချိန်ညှိထားသော wrapper */
+        .about-content {
+            /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+            width: 100%;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+        }
+
+        /* About Me စာသားများကို ဗဟိုချိန်ညှိထားသော wrapper */
+        .about-content h1 {
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* စာလုံးအရွယ်အစားကို 2.8rem သတ်မှတ်ခြင်း */
+            font-size: 2.8rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 24px သတ်မှတ်ခြင်း */
+            margin-bottom: 24px;
+        }
+
+        /* About Me စာသားများကို ဗဟိုချိန်ညှိထားသော wrapper */
+        .about-content p {
+            /* စာလုံးအရွယ်အစားကို 1.08rem သတ်မှတ်ခြင်း */
+            font-size: 1.08rem;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1.8 သတ်မှတ်ခြင်း */
+            line-height: 1.8;
+            /* စာသားအရောင်ကို #1f2937 သတ်မှတ်ခြင်း */
+            color: #1f2937;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 18px သတ်မှတ်ခြင်း */
+            margin-bottom: 18px;
+        }
+
+        /* ကိုယ်ရေးအကျဉ်းနှင့် quote card ကြား ခြားထားသော မျဉ်းတို */
+        .about-divider {
+            /* အကျယ်ကို 140px သတ်မှတ်ခြင်း */
+            width: 140px;
+            /* အမြင့်ကို 2px သတ်မှတ်ခြင်း */
+            height: 2px;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 24px auto 28px သတ်မှတ်ခြင်း */
+            margin: 24px auto 28px;
+        }
+
+        /* Personal reflection quote ကို ထည့်ထားသော card box */
+        .about-quote-card {
+            /* အများဆုံး အကျယ်ကို 640px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 640px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto သတ်မှတ်ခြင်း */
+            margin: 0 auto;
+            /* စာသား ညှိမှုကို left သတ်မှတ်ခြင်း */
+            text-align: left;
+            /* ဘောင်မျဉ်းကို 1px solid #e5e7eb ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #e5e7eb;
+            /* ထောင့်များကို 14px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 14px;
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 20px 24px သတ်မှတ်ခြင်း */
+            padding: 20px 24px;
+            /* အရိပ် (shadow) ကို 0 6px 18px rgba(0, 0, 0, 0.03) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+        }
+
+        /* =========================================================
+           5. MY PROJECTS SLIDER SECTION (KEPT WITH PROJECT IMAGES)
+           ========================================================= */
+        /* My Projects section container */
+        .projects-section {
+            /* အများဆုံး အကျယ်ကို 960px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 960px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 100px သတ်မှတ်ခြင်း */
+            margin: 0 auto 100px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 20px သတ်မှတ်ခြင်း */
+            padding: 0 20px;
+        }
+
+        /* Section ခေါင်းစဉ်ကြီးများ၏ တူညီသော style */
+        .section-title {
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* စာလုံးအရွယ်အစားကို 2.8rem သတ်မှတ်ခြင်း */
+            font-size: 2.8rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 48px သတ်မှတ်ခြင်း */
+            margin-bottom: 48px;
+        }
+
+        /* Project card များကို ဘေးတိုက် scroll/snap ဆွဲနိုင်သည့် slider container */
+        .horizontal-slider {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Horizontal overflow ကို auto သတ်မှတ်ခြင်း */
+            overflow-x: auto;
+            /* Scroll snap အပြုအမူကို x mandatory သတ်မှတ်ခြင်း */
+            scroll-snap-type: x mandatory;
+            /* Scroll behavior ကို smooth သတ်မှတ်ခြင်း */
+            scroll-behavior: smooth;
+            /* Child item များကြား အကွာအဝေးကို 20px သတ်မှတ်ခြင်း */
+            gap: 20px;
+            /* အောက်ဘက် အတွင်းနေရာလွတ်ကို 12px သတ်မှတ်ခြင်း */
+            padding-bottom: 12px;
+            /* Scrollbar အထူကို thin သတ်မှတ်ခြင်း */
+            scrollbar-width: thin;
+        }
+
+        /* Slider ထဲရှိ project slide တစ်ခုချင်းစီ၏ width နှင့် snap နေရာ */
+        .project-slide-item {
+            /* Flex grow/shrink/basis ကို 0 0 100% သတ်မှတ်ခြင်း */
+            flex: 0 0 100%;
+            /* Slide ၏ snap ညှိမည့် နေရာကို start သတ်မှတ်ခြင်း */
+            scroll-snap-align: start;
+            /* Property ပြောင်းလဲမှုများကို opacity 0.45s ease, transform 0.45s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Project slide တစ်ခုချင်းစီ၏ card box */
+        .project-slide-card {
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* ဘောင်မျဉ်းကို 1px solid #e5e5e5 ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #e5e5e5;
+            /* ထောင့်များကို 18px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 18px;
+            /* `overflow` ကို `hidden` ဟု သတ်မှတ်ခြင်း */
+            overflow: hidden;
+            /* အများဆုံး အကျယ်ကို 780px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 780px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto သတ်မှတ်ခြင်း */
+            margin: 0 auto;
+            /* အရိပ် (shadow) ကို 0 8px 24px rgba(0, 0, 0, 0.04) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            /* Property ပြောင်းလဲမှုများကို transform 0.3s ease, box-shadow 0.3s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Project card ပေါ် hover တင်ချိန် elevation နှင့် shadow တိုးခြင်း */
+        .project-slide-card:hover {
+            /* Transform (translateY(-4px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-4px);
+            /* အရိပ် (shadow) ကို 0 14px 30px rgba(0, 0, 0, 0.08) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Project screenshot ပုံ၏ အမြင့်နှင့် crop ပုံစံ */
+        .project-slide-img {
+            /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+            width: 100%;
+            /* အမြင့်ကို 380px သတ်မှတ်ခြင်း */
+            height: 380px;
+            /* ပုံ frame ထဲတွင် ပုံကို cover ဖြင့် ညှိခြင်း */
+            object-fit: cover;
+            /* Layout display ပုံစံကို block ဟု သတ်မှတ်ခြင်း */
+            display: block;
+            /* အောက်ခြေဘောင်မျဉ်းကို 1px solid #eeeeee သတ်မှတ်ခြင်း */
+            border-bottom: 1px solid #eeeeee;
+            /* Property ပြောင်းလဲမှုများကို transform 0.45s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.45s ease;
+        }
+
+        /* Card ပေါ် hover တင်ချိန် ပုံကို အနည်းငယ် zoom လုပ်ခြင်း */
+        .project-slide-card:hover .project-slide-img {
+            /* Transform (scale(1.02)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: scale(1.02);
+        }
+
+        /* Project ခေါင်းစဉ်၊ ဖော်ပြချက်နှင့် link ပါဝင်သော အောက်ပိုင်း */
+        .project-slide-body {
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 24px သတ်မှတ်ခြင်း */
+            padding: 24px;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+        }
+
+        /* Project အမည် ခေါင်းစဉ် */
+        .project-slide-title {
+            /* စာလုံးအရွယ်အစားကို 1.4rem သတ်မှတ်ခြင်း */
+            font-size: 1.4rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 8px သတ်မှတ်ခြင်း */
+            margin-bottom: 8px;
+        }
+
+        /* Project အကြောင်း အကျဉ်းချုပ်စာသား */
+        .project-slide-desc {
+            /* စာလုံးအရွယ်အစားကို 0.95rem သတ်မှတ်ခြင်း */
+            font-size: 0.95rem;
+            /* စာသားအရောင်ကို #555555 သတ်မှတ်ခြင်း */
+            color: #555555;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 18px သတ်မှတ်ခြင်း */
+            margin-bottom: 18px;
+        }
+
+        /* Live website သွားရန် pill ခလုတ် */
+        .project-live-link {
+            /* Layout display ပုံစံကို inline-block ဟု သတ်မှတ်ခြင်း */
+            display: inline-block;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 9px 22px သတ်မှတ်ခြင်း */
+            padding: 9px 22px;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာလုံးအရွယ်အစားကို 0.9rem သတ်မှတ်ခြင်း */
+            font-size: 0.9rem;
+            /* Property ပြောင်းလဲမှုများကို opacity 0.2s ease, transform 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+
+        /* Live link ခလုတ်ပေါ် hover တင်ချိန် အကျိုးသက်ရောက်မှု */
+        .project-live-link:hover {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0.85 သတ်မှတ်ခြင်း */
+            opacity: 0.85;
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+            /* Transform (translateY(-2px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-2px);
+        }
+
+        /* Previous / Next slider ခလုတ်များ စုစည်းထားသော container */
+        .slider-controls {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* Child item များကြား အကွာအဝေးကို 12px သတ်မှတ်ခြင်း */
+            gap: 12px;
+            /* အပေါ်ဘက် အပြင်နေရာလွတ်ကို 18px သတ်မှတ်ခြင်း */
+            margin-top: 18px;
+        }
+
+        /* Slider Previous / Next ခလုတ်များ */
+        .slider-btn {
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 7px 18px သတ်မှတ်ခြင်း */
+            padding: 7px 18px;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* ဘောင်မျဉ်းကို 1px solid #111111 ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #111111;
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* စာလုံးအရွယ်အစားကို 0.9rem သတ်မှတ်ခြင်း */
+            font-size: 0.9rem;
+            /* Mouse cursor ပုံစံကို pointer ဖြစ်စေခြင်း */
+            cursor: pointer;
+            /* Property ပြောင်းလဲမှုများကို all 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: all 0.2s ease;
+        }
+
+        /* Slider ခလုတ်ပေါ် hover တင်ချိန် အနက်ရောင်ပြောင်းခြင်း */
+        .slider-btn:hover {
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+        }
+
+        /* =========================================================
+           6. SKILLS SECTION
+           ========================================================= */
+        /* Skills section container */
+        .skill {
+            /* အများဆုံး အကျယ်ကို 920px !important ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 920px !important;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 100px သတ်မှတ်ခြင်း */
+            margin: 0 auto 100px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 20px သတ်မှတ်ခြင်း */
+            padding: 0 20px;
+        }
+
+        /* Skills section container */
+        .skills-grid {
+            /* Layout display ပုံစံကို grid ဟု သတ်မှတ်ခြင်း */
+            display: grid;
+            /* Grid column အရေအတွက်နှင့် အကျယ်ကို repeat(auto-fill, minmax(195px, 1fr)) သတ်မှတ်ခြင်း */
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            /* Child item များကြား အကွာအဝေးကို 16px သတ်မှတ်ခြင်း */
+            gap: 16px;
+        }
+
+        /* Skills section container */
+        .skill-card {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Flex item စီစဉ်သည့် ဦးတည်ချက်ကို column သတ်မှတ်ခြင်း */
+            flex-direction: column;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို flex-start သတ်မှတ်ခြင်း */
+            align-items: flex-start;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 20px သတ်မှတ်ခြင်း */
+            padding: 20px;
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* ဘောင်မျဉ်းကို 1px solid #e5e5e5 ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #e5e5e5;
+            /* ထောင့်များကို 14px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 14px;
+            /* Property ပြောင်းလဲမှုများကို transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Skills section container */
+        .skill-card:hover {
+            /* Transform (translateY(-4px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-4px);
+            /* `border-color` ကို `#111111` ဟု သတ်မှတ်ခြင်း */
+            border-color: #111111;
+            /* အရိပ် (shadow) ကို 0 10px 24px rgba(0, 0, 0, 0.05) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Skills section container */
+        .skill-icon-box {
+            /* အကျယ်ကို 44px သတ်မှတ်ခြင်း */
+            width: 44px;
+            /* အမြင့်ကို 44px သတ်မှတ်ခြင်း */
+            height: 44px;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* နောက်ခံအရောင်ကို #f7f7f7 ဟု သတ်မှတ်ခြင်း */
+            background-color: #f7f7f7;
+            /* ဘောင်မျဉ်းကို 1px solid #ededed ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #ededed;
+            /* ထောင့်များကို 10px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 10px;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 14px သတ်မှတ်ခြင်း */
+            margin-bottom: 14px;
+            /* Property ပြောင်းလဲမှုများကို background-color 0.25s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: background-color 0.25s ease;
+        }
+
+        /* Skills section container */
+        .skill-card:hover .skill-icon-box {
+            /* နောက်ခံအရောင်ကို #f0f0f0 ဟု သတ်မှတ်ခြင်း */
+            background-color: #f0f0f0;
+        }
+
+        /* Skills section container */
+        .skill-icon-box svg {
+            /* စာလုံးအရွယ်အစားကို 24px သတ်မှတ်ခြင်း */
+            font-size: 24px;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1 သတ်မှတ်ခြင်း */
+            line-height: 1;
+        }
+
+        /* Skills section container */
+        .skill-name {
+            /* စာလုံးအရွယ်အစားကို 16px သတ်မှတ်ခြင်း */
+            font-size: 16px;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 4px သတ်မှတ်ခြင်း */
+            margin-bottom: 4px;
+        }
+
+        /* Skills section container */
+        .skill-role {
+            /* စာလုံးအရွယ်အစားကို 13px သတ်မှတ်ခြင်း */
+            font-size: 13px;
+            /* စာသားအရောင်ကို #666666 သတ်မှတ်ခြင်း */
+            color: #666666;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1.45 သတ်မှတ်ခြင်း */
+            line-height: 1.45;
+        }
+
+        /* =========================================================
+           7. MY PROCESS SECTION (CONNECTED STEPPER)
+           ========================================================= */
+        /* My Process section container */
+        .process-section {
+            /* အများဆုံး အကျယ်ကို 1040px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 1040px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 110px သတ်မှတ်ခြင်း */
+            margin: 0 auto 110px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 24px သတ်မှတ်ခြင်း */
+            padding: 0 24px;
+        }
+
+        /* Process step ၄ ခုကို ၄ ကော်လံ grid ဖြင့် စီစဉ်ခြင်း */
+        .process-timeline {
+            /* Layout display ပုံစံကို grid ဟု သတ်မှတ်ခြင်း */
+            display: grid;
+            /* Grid column အရေအတွက်နှင့် အကျယ်ကို repeat(4, 1fr) သတ်မှတ်ခြင်း */
+            grid-template-columns: repeat(4, 1fr);
+            /* Child item များကြား အကွာအဝေးကို 24px သတ်မှတ်ခြင်း */
+            gap: 24px;
+            /* Position ကို relative သတ်မှတ်ခြင်း */
+            position: relative;
+        }
+
+        /* Step 01 မှ 04 ကို ဆက်သွယ်ထားသော horizontal connector မျဉ်း */
+        .process-timeline::before {
+            /* Pseudo-element ၏ content ကို "" သတ်မှတ်ခြင်း */
+            content: "";
+            /* Position ကို absolute သတ်မှတ်ခြင်း */
+            position: absolute;
+            /* အပေါ်ဘက်မှ 24px အကွာတွင် ထားခြင်း */
+            top: 24px;
+            /* ဘယ်ဘက်မှ 12% အကွာတွင် ထားခြင်း */
+            left: 12%;
+            /* ညာဘက်မှ 12% အကွာတွင် ထားခြင်း */
+            right: 12%;
+            /* အမြင့်ကို 2px သတ်မှတ်ခြင်း */
+            height: 2px;
+            /* နောက်ခံအရောင်ကို #e5e7eb ဟု သတ်မှတ်ခြင်း */
+            background-color: #e5e7eb;
+            /* Layer ထပ်နေမှု အစီအစဉ် (stacking order) ကို 0 သတ်မှတ်ခြင်း */
+            z-index: 0;
+        }
+
+        /* Process step တစ်ခုချင်းစီ၏ block */
+        .process-step {
+            /* Position ကို relative သတ်မှတ်ခြင်း */
+            position: relative;
+            /* Layer ထပ်နေမှု အစီအစဉ် (stacking order) ကို 1 သတ်မှတ်ခြင်း */
+            z-index: 1;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 8px သတ်မှတ်ခြင်း */
+            padding: 0 8px;
+        }
+
+        /* Step နံပါတ် (01, 02, 03, 04) စက်ဝိုင်း badge */
+        .process-number {
+            /* အကျယ်ကို 48px သတ်မှတ်ခြင်း */
+            width: 48px;
+            /* အမြင့်ကို 48px သတ်မှတ်ခြင်း */
+            height: 48px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 18px သတ်မှတ်ခြင်း */
+            margin: 0 auto 18px;
+            /* ထောင့်များကို 50% ဖြင့် ကွေးစေခြင်း */
+            border-radius: 50%;
+            /* နောက်ခံအရောင်ကို #111111 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111111;
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+            /* စာလုံးအရွယ်အစားကို 0.95rem သတ်မှတ်ခြင်း */
+            font-size: 0.95rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* ဘောင်မျဉ်းကို 4px solid #ffffff ဖြင့် သတ်မှတ်ခြင်း */
+            border: 4px solid #ffffff;
+            /* အရိပ် (shadow) ကို 0 0 0 1px #111111 ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 0 0 1px #111111;
+            /* Property ပြောင်းလဲမှုများကို transform 0.25s ease, background-color 0.25s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        /* Step hover ချိန် နံပါတ်စက်ဝိုင်းကို အနည်းငယ် ကြီးလာစေခြင်း */
+        .process-step:hover .process-number {
+            /* Transform (scale(1.1)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: scale(1.1);
+        }
+
+        /* Process step ခေါင်းစဉ် */
+        .process-title {
+            /* စာလုံးအရွယ်အစားကို 1.15rem သတ်မှတ်ခြင်း */
+            font-size: 1.15rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #111111 သတ်မှတ်ခြင်း */
+            color: #111111;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 8px သတ်မှတ်ခြင်း */
+            margin-bottom: 8px;
+        }
+
+        /* Process step ရှင်းလင်းချက် */
+        .process-desc {
+            /* စာသားအရောင်ကို #555555 သတ်မှတ်ခြင်း */
+            color: #555555;
+            /* စာလုံးအရွယ်အစားကို 0.92rem သတ်မှတ်ခြင်း */
+            font-size: 0.92rem;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1.6 သတ်မှတ်ခြင်း */
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           8. CONTACT SECTION (NO IMAGE - BALANCED CENTERED CARD)
+           ========================================================= */
+        /* Contact form section container */
+        .contact-section {
+            /* အများဆုံး အကျယ်ကို 680px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 680px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto 100px သတ်မှတ်ခြင်း */
+            margin: 0 auto 100px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 24px သတ်မှတ်ခြင်း */
+            padding: 0 24px;
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+        }
+
+        /* Contact form card box */
+        .contact-container {
+            /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+            width: 100%;
+            /* အများဆုံး အကျယ်ကို 600px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 600px;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* ဘောင်မျဉ်းကို 1px solid #e5e7eb ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #e5e7eb;
+            /* ထောင့်များကို 18px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 18px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 36px 32px သတ်မှတ်ခြင်း */
+            padding: 36px 32px;
+            /* အရိပ် (shadow) ကို 0 8px 24px rgba(0, 0, 0, 0.03) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Contact Me ခေါင်းစဉ် */
+        .contact-container h1 {
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* စာလုံးအရွယ်အစားကို 2.6rem သတ်မှတ်ခြင်း */
+            font-size: 2.6rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 14px သတ်မှတ်ခြင်း */
+            margin-bottom: 14px;
+        }
+
+        /* Contact form အပေါ်ရှိ မိတ်ဆက်နှင့် email link စာသား */
+        .contact-intro {
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 30px သတ်မှတ်ခြင်း */
+            margin-bottom: 30px;
+            /* စာသားအရောင်ကို #333333 သတ်မှတ်ခြင်း */
+            color: #333333;
+            /* စာကြောင်းတစ်ကြောင်းနှင့်တစ်ကြောင်း အမြင့်အကွာအဝေးကို 1.65 သတ်မှတ်ခြင်း */
+            line-height: 1.65;
+        }
+
+        /* Direct email link ('chimo752005@gmail.com') ပုံစံ */
+        .contact-email-link {
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို underline သတ်မှတ်ခြင်း */
+            text-decoration: underline;
+            /* စာလုံးအထူကို 600 သတ်မှတ်ခြင်း */
+            font-weight: 600;
+        }
+
+        /* Form input များကို vertical column ဖြင့် စီစဉ်ခြင်း */
+        .contact-form {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Flex item စီစဉ်သည့် ဦးတည်ချက်ကို column သတ်မှတ်ခြင်း */
+            flex-direction: column;
+        }
+
+        /* Label + input/textarea group တစ်ခုချင်းစီ၏ အကွာအဝေး */
+        .form-group {
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 18px သတ်မှတ်ခြင်း */
+            margin-bottom: 18px;
+        }
+
+        /* Input field label စာသားပုံစံ */
+        .form-label {
+            /* Layout display ပုံစံကို block ဟု သတ်မှတ်ခြင်း */
+            display: block;
+            /* စာလုံးအရွယ်အစားကို 1rem သတ်မှတ်ခြင်း */
+            font-size: 1rem;
+            /* စာလုံးအထူကို 600 သတ်မှတ်ခြင်း */
+            font-weight: 600;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 6px သတ်မှတ်ခြင်း */
+            margin-bottom: 6px;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+        }
+
+        .form-input,
+        /* Message textarea ၏ အနည်းဆုံးအမြင့်နှင့် resize သတ်မှတ်ချက် */
+        .form-textarea {
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* ထောင့်များကို 10px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 10px;
+            /* ဘောင်မျဉ်းကို 1px solid #d4d4d4 ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #d4d4d4;
+            /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+            width: 100%;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 12px 14px သတ်မှတ်ခြင်း */
+            padding: 12px 14px;
+            /* Focus outline ကို none သတ်မှတ်ခြင်း */
+            outline: none;
+            /* Property ပြောင်းလဲမှုများကို border-color 0.2s ease, box-shadow 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+        }
+
+        /* Single-line input field ၏ အမြင့် */
+        .form-input {
+            /* အမြင့်ကို 48px သတ်မှတ်ခြင်း */
+            height: 48px;
+        }
+
+        /* Message textarea ၏ အနည်းဆုံးအမြင့်နှင့် resize သတ်မှတ်ချက် */
+        .form-textarea {
+            /* အနည်းဆုံး အမြင့်ကို 120px သတ်မှတ်ခြင်း */
+            min-height: 120px;
+            /* Textarea ကို user ဘက်မှ vertical ပြောင်းလဲနိုင်ရန် သတ်မှတ်ခြင်း */
+            resize: vertical;
+        }
+
+        .form-input:focus,
+        /* Message textarea ၏ အနည်းဆုံးအမြင့်နှင့် resize သတ်မှတ်ချက် */
+        .form-textarea:focus {
+            /* `border-color` ကို `#111111` ဟု သတ်မှတ်ခြင်း */
+            border-color: #111111;
+            /* အရိပ် (shadow) ကို 0 0 0 3px rgba(17, 17, 17, 0.08) ဖြင့် ထည့်သွင်းခြင်း */
+            box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+        }
+
+        /* Form ပေးပို့ရန် 'Send' pill ခလုတ် */
+        .contact-submit-btn {
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+            /* နောက်ခံအရောင်ကို #000000 ဟု သတ်မှတ်ခြင်း */
+            background-color: #000000;
+            /* ဘောင်မျဉ်းကို none ဖြင့် သတ်မှတ်ခြင်း */
+            border: none;
+            /* ထောင့်များကို 999px ဖြင့် ကွေးစေခြင်း */
+            border-radius: 999px;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 11px 36px သတ်မှတ်ခြင်း */
+            padding: 11px 36px;
+            /* စာလုံးအရွယ်အစားကို 0.95rem သတ်မှတ်ခြင်း */
+            font-size: 0.95rem;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* Mouse cursor ပုံစံကို pointer ဖြစ်စေခြင်း */
+            cursor: pointer;
+            /* Property ပြောင်းလဲမှုများကို opacity 0.2s ease, transform 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            /* ဤ item တစ်ခုတည်း၏ alignment ကို flex-start သတ်မှတ်ခြင်း */
+            align-self: flex-start;
+        }
+
+        /* Send ခလုတ်ပေါ် hover တင်ချိန် အကျိုးသက်ရောက်မှု */
+        .contact-submit-btn:hover {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0.85 သတ်မှတ်ခြင်း */
+            opacity: 0.85;
+            /* Transform (translateY(-2px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-2px);
+        }
+
+        /* Form submission status message နေရာ */
+        .form-status {
+            /* အပေါ်ဘက် အပြင်နေရာလွတ်ကို 14px သတ်မှတ်ခြင်း */
+            margin-top: 14px;
+            /* စာလုံးအရွယ်အစားကို 14px သတ်မှတ်ခြင်း */
+            font-size: 14px;
+            /* စာလုံးအထူကို 500 သတ်မှတ်ခြင်း */
+            font-weight: 500;
+            /* အနည်းဆုံး အမြင့်ကို 20px သတ်မှတ်ခြင်း */
+            min-height: 20px;
+        }
+
+        /* Form အောင်မြင်စွာ ပို့ပြီးချိန် အစိမ်းရောင် status စာသား */
+        .form-status.success {
+            /* စာသားအရောင်ကို #15803d သတ်မှတ်ခြင်း */
+            color: #15803d;
+        }
+
+        /* Form ပို့ရာတွင် error တက်ချိန် အနီရောင် status စာသား */
+        .form-status.error {
+            /* စာသားအရောင်ကို #b91c1c သတ်မှတ်ခြင်း */
+            color: #b91c1c;
+        }
+
+        /* =========================================================
+           9. FOOTER SECTION
+           ========================================================= */
+        /* Footer section နောက်ခံနှင့် အပေါ် border */
+        .site-footer {
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* ထိပ်ဘောင်မျဉ်းကို 1px solid #e5e7eb သတ်မှတ်ခြင်း */
+            border-top: 1px solid #e5e7eb;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 48px 24px 24px သတ်မှတ်ခြင်း */
+            padding: 48px 24px 24px;
+        }
+
+        /* Footer content ၏ max-width wrapper */
+        .footer-container {
+            /* အများဆုံး အကျယ်ကို 1100px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 1100px;
+            /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 auto သတ်မှတ်ခြင်း */
+            margin: 0 auto;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+        }
+
+        /* Footer အပေါ်ပိုင်း ၃ ကော်လံ grid layout */
+        .footer-top {
+            /* Layout display ပုံစံကို grid ဟု သတ်မှတ်ခြင်း */
+            display: grid;
+            /* Grid column အရေအတွက်နှင့် အကျယ်ကို 1.5fr 1fr 1fr သတ်မှတ်ခြင်း */
+            grid-template-columns: 1.5fr 1fr 1fr;
+            /* Child item များကြား အကွာအဝေးကို 32px သတ်မှတ်ခြင်း */
+            gap: 32px;
+            /* အောက်ဘက် အတွင်းနေရာလွတ်ကို 32px သတ်မှတ်ခြင်း */
+            padding-bottom: 32px;
+            /* အောက်ခြေဘောင်မျဉ်းကို 1px solid #f1f5f9 သတ်မှတ်ခြင်း */
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* Footer ရှိ brand အမည် */
+        .footer-brand {
+            /* စာလုံးအရွယ်အစားကို 1.35rem သတ်မှတ်ခြင်း */
+            font-size: 1.35rem;
+            /* စာလုံးအထူကို 700 သတ်မှတ်ခြင်း */
+            font-weight: 700;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 10px သတ်မှတ်ခြင်း */
+            margin-bottom: 10px;
+        }
+
+        /* Footer ရှိ အတိုချုပ် ဖော်ပြချက် */
+        .footer-bio {
+            /* စာလုံးအရွယ်အစားကို 0.95rem သတ်မှတ်ခြင်း */
+            font-size: 0.95rem;
+            /* စာသားအရောင်ကို #4b5563 သတ်မှတ်ခြင်း */
+            color: #4b5563;
+            /* အများဆုံး အကျယ်ကို 420px ထိသာ ကန့်သတ်ခြင်း */
+            max-width: 420px;
+        }
+
+        /* Footer ကော်လံ ခေါင်းစဉ်များ */
+        .footer-heading {
+            /* စာလုံးအရွယ်အစားကို 0.95rem သတ်မှတ်ခြင်း */
+            font-size: 0.95rem;
+            /* စာလုံးအထူကို 600 သတ်မှတ်ခြင်း */
+            font-weight: 600;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 14px သတ်မှတ်ခြင်း */
+            margin-bottom: 14px;
+        }
+
+        /* Footer link list (ul) padding/style reset */
+        .footer-links {
+            /* List bullet marker ပုံစံကို none သတ်မှတ်ခြင်း */
+            list-style: none;
+            /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 သတ်မှတ်ခြင်း */
+            padding: 0;
+        }
+
+        /* Footer link list (ul) padding/style reset */
+        .footer-links li {
+            /* အောက်ဘက် အပြင်နေရာလွတ်ကို 8px သတ်မှတ်ခြင်း */
+            margin-bottom: 8px;
+        }
+
+        /* Footer quick link များ၏ စာသားပုံစံ */
+        .footer-links a {
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာသားအရောင်ကို #4b5563 သတ်မှတ်ခြင်း */
+            color: #4b5563;
+            /* စာလုံးအရွယ်အစားကို 0.92rem သတ်မှတ်ခြင်း */
+            font-size: 0.92rem;
+            /* Property ပြောင်းလဲမှုများကို color 0.2s ease, transform 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: color 0.2s ease, transform 0.2s ease;
+            /* Layout display ပုံစံကို inline-block ဟု သတ်မှတ်ခြင်း */
+            display: inline-block;
+        }
+
+        /* Footer quick link hover ချိန် ညာဘက်သို့ အနည်းငယ်ရွေ့ခြင်း */
+        .footer-links a:hover {
+            /* စာသားအရောင်ကို #111827 သတ်မှတ်ခြင်း */
+            color: #111827;
+            /* Transform (translateX(3px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateX(3px);
+        }
+
+        /* Social icon များကို ဘေးတိုက်စီစဉ်သည့် flex container */
+        .social-icons {
+            /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+            display: flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Child item များကြား အကွာအဝေးကို 12px သတ်မှတ်ခြင်း */
+            gap: 12px;
+            /* နေရာမလောက်ချိန် item များကို wrap ဖြစ်စေခြင်း */
+            flex-wrap: wrap;
+        }
+
+        /* Social media icon စက်ဝိုင်းခလုတ်များ */
+        .social-icons a {
+            /* အကျယ်ကို 40px သတ်မှတ်ခြင်း */
+            width: 40px;
+            /* အမြင့်ကို 40px သတ်မှတ်ခြင်း */
+            height: 40px;
+            /* ထောင့်များကို 50% ဖြင့် ကွေးစေခြင်း */
+            border-radius: 50%;
+            /* ဘောင်မျဉ်းကို 1px solid #e5e7eb ဖြင့် သတ်မှတ်ခြင်း */
+            border: 1px solid #e5e7eb;
+            /* နောက်ခံအရောင်ကို #ffffff ဟု သတ်မှတ်ခြင်း */
+            background-color: #ffffff;
+            /* စာသားအရောင်ကို #000000 သတ်မှတ်ခြင်း */
+            color: #000000;
+            /* Layout display ပုံစံကို inline-flex ဟု သတ်မှတ်ခြင်း */
+            display: inline-flex;
+            /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို center သတ်မှတ်ခြင်း */
+            align-items: center;
+            /* Main axis (အလျားလိုက်) နေရာခွဲဝေမှုကို center သတ်မှတ်ခြင်း */
+            justify-content: center;
+            /* စာသားမျဉ်းတား/အလှဆင်မှုကို none သတ်မှတ်ခြင်း */
+            text-decoration: none;
+            /* စာလုံးအရွယ်အစားကို 1.05rem သတ်မှတ်ခြင်း */
+            font-size: 1.05rem;
+            /* Property ပြောင်းလဲမှုများကို all 0.2s ease ဖြင့် ချောမွေ့စေခြင်း */
+            transition: all 0.2s ease;
+        }
+
+        /* Social icon hover ချိန် အနက်ရောင်ပြောင်းပြီး ကြွတက်ခြင်း */
+        .social-icons a:hover {
+            /* နောက်ခံအရောင်ကို #111827 ဟု သတ်မှတ်ခြင်း */
+            background-color: #111827;
+            /* `border-color` ကို `#111827` ဟု သတ်မှတ်ခြင်း */
+            border-color: #111827;
+            /* စာသားအရောင်ကို #ffffff သတ်မှတ်ခြင်း */
+            color: #ffffff;
+            /* Transform (translateY(-2px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(-2px);
+        }
+
+        /* Footer အောက်ဆုံး copyright စာသား */
+        .footer-bottom {
+            /* အပေါ်ဘက် အတွင်းနေရာလွတ်ကို 20px သတ်မှတ်ခြင်း */
+            padding-top: 20px;
+            /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+            text-align: center;
+            /* စာလုံးအရွယ်အစားကို 0.85rem သတ်မှတ်ခြင်း */
+            font-size: 0.85rem;
+            /* စာသားအရောင်ကို #6b7280 သတ်မှတ်ခြင်း */
+            color: #6b7280;
+        }
+
+        /* =========================================================
+           10. ENTRANCE & SCROLL REVEAL ANIMATIONS
+           ========================================================= */
+        /* အောက်မှအပေါ်သို့ ချောမွေ့စွာ ပေါ်လာစေမည့် keyframe animation */
+        @keyframes fadeSlideUp {
+            0% {
+                /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0 သတ်မှတ်ခြင်း */
+                opacity: 0;
+                /* Transform (translateY(28px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+                transform: translateY(28px);
+            }
+            100% {
+                /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 1 သတ်မှတ်ခြင်း */
+                opacity: 1;
+                /* Transform (translateY(0)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero h1 အတွက် ချက်ချင်းစတင်မည့် entrance animation */
+        .hero-animate-1 {
+            /* Animation (fadeSlideUp 0.7s ease-out forwards) ကို သတ်မှတ်ခြင်း */
+            animation: fadeSlideUp 0.7s ease-out forwards;
+        }
+
+        /* Hero h2 အတွက် 0.15s နှောင့်နှေးပြီး ပေါ်လာမည့် animation */
+        .hero-animate-2 {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0 သတ်မှတ်ခြင်း */
+            opacity: 0;
+            /* Animation (fadeSlideUp 0.7s ease-out 0.15s forwards) ကို သတ်မှတ်ခြင်း */
+            animation: fadeSlideUp 0.7s ease-out 0.15s forwards;
+        }
+
+        /* Hero tagline အတွက် 0.3s နှောင့်နှေးပြီး ပေါ်လာမည့် animation */
+        .hero-animate-3 {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0 သတ်မှတ်ခြင်း */
+            opacity: 0;
+            /* Animation (fadeSlideUp 0.7s ease-out 0.3s forwards) ကို သတ်မှတ်ခြင်း */
+            animation: fadeSlideUp 0.7s ease-out 0.3s forwards;
+        }
+
+        /* Hero ခလုတ်များအတွက် 0.45s နှောင့်နှေးပြီး ပေါ်လာမည့် animation */
+        .hero-animate-4 {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0 သတ်မှတ်ခြင်း */
+            opacity: 0;
+            /* Animation (fadeSlideUp 0.7s ease-out 0.45s forwards) ကို သတ်မှတ်ခြင်း */
+            animation: fadeSlideUp 0.7s ease-out 0.45s forwards;
+        }
+
+        /* Scroll reveal မဖြစ်သေးမီ ဖျောက်ထားပြီး အောက်ဘက် 32px ချထားသော အခြေအနေ */
+        .reveal {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 0 သတ်မှတ်ခြင်း */
+            opacity: 0;
+            /* Transform (translateY(32px)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Scroll ကြောင့် မြင်ကွင်းထဲရောက်ချိန် (IntersectionObserver) ပေါ်လာမည့် state */
+        .reveal.is-visible {
+            /* ပွင့်လင်းမြင်သာမှု (opacity) ကို 1 သတ်မှတ်ခြင်း */
+            opacity: 1;
+            /* Transform (translateY(0)) ဖြင့် နေရာရွှေ့ခြင်း၊ ချဲ့/ချုံ့ခြင်း သို့မဟုတ် animation လုပ်ခြင်း */
+            transform: translateY(0);
+        }
+
+        /* =========================================================
+           11. TABLET & MOBILE PHONE RESPONSIVE STYLES
+           ========================================================= */
+
+        /* Tablet Version */
+        /* Screen width 768px နှင့်အောက် (ဖုန်း/tablet) အတွက် responsive style စည်းမျဉ်းများ */
+        @media (max-width: 992px) {
+            #navbar-example2 {
+                /* အကျယ်ကို 92% !important သတ်မှတ်ခြင်း */
+                width: 92% !important;
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 8px 16px !important သတ်မှတ်ခြင်း */
+                padding: 8px 16px !important;
+            }
+
+            /* ပထမဆုံးမြင်ရမည့် Hero section ၏ ဗဟိုချက် layout နှင့် padding */
+            .hero-section {
+                /* အပေါ်ဘက် အတွင်းနေရာလွတ်ကို 130px သတ်မှတ်ခြင်း */
+                padding-top: 130px;
+                /* အနည်းဆုံး အမြင့်ကို auto သတ်မှတ်ခြင်း */
+                min-height: auto;
+            }
+
+            /* Hero section အတွင်းရှိ စာသား group wrapper */
+            .hero-text h1 {
+                /* စာလုံးအရွယ်အစားကို 2.65rem သတ်မှတ်ခြင်း */
+                font-size: 2.65rem;
+            }
+
+            /* Process step ၄ ခုကို ၄ ကော်လံ grid ဖြင့် စီစဉ်ခြင်း */
+            .process-timeline {
+                /* Grid column အရေအတွက်နှင့် အကျယ်ကို repeat(2, 1fr) သတ်မှတ်ခြင်း */
+                grid-template-columns: repeat(2, 1fr);
+                /* Child item များကြား အကွာအဝေးကို 32px 20px သတ်မှတ်ခြင်း */
+                gap: 32px 20px;
+            }
+
+            /* Step 01 မှ 04 ကို ဆက်သွယ်ထားသော horizontal connector မျဉ်း */
+            .process-timeline::before {
+                /* Layout display ပုံစံကို none ဟု သတ်မှတ်ခြင်း */
+                display: none;
+            }
+
+            /* Footer အပေါ်ပိုင်း ၃ ကော်လံ grid layout */
+            .footer-top {
+                /* Grid column အရေအတွက်နှင့် အကျယ်ကို 1fr 1fr သတ်မှတ်ခြင်း */
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Mobile Phone Version */
+        /* Screen width 768px နှင့်အောက် (ဖုန်း/tablet) အတွက် responsive style စည်းမျဉ်းများ */
+        @media (max-width: 768px) {
+            /* Document root (html) element အတွက် scroll အပြုအမူ သတ်မှတ်ခြင်း */
+            html {
+                /* Anchor link နှိပ်သည့်အခါ fixed navbar အောက် မကွယ်စေရန် အပေါ်မှ 90px နေရာချန်ခြင်း */
+                scroll-padding-top: 90px;
+            }
+            /* အပေါ်ဘက် မျောနေသော glass-style navigation bar container */
+            .site-navbar {
+                /* အကျယ်ကို 92% သတ်မှတ်ခြင်း */
+                width: 92%;
+                /* အပေါ်ဘက်မှ 12px အကွာတွင် ထားခြင်း */
+                top: 12px;
+                /* ထောင့်များကို 24px ဖြင့် ကွေးစေခြင်း */
+                border-radius: 24px;
+            }
+
+            /* Navbar အတွင်းပိုင်း content များကို ဘေးတိုက်ညီညာစွာ စီစဉ်သည့် flex wrapper */
+            .site-navbar-inner {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 8px 10px 8px 18px သတ်မှတ်ခြင်း */
+                padding: 8px 10px 8px 18px;
+                /* နေရာမလောက်ချိန် item များကို wrap ဖြစ်စေခြင်း */
+                flex-wrap: wrap;
+            }
+
+            /* Mobile menu ဖွင့်/ပိတ်ရန် hamburger toggle ခလုတ် (desktop တွင် ဖျောက်ထားသည်) */
+            .nav-toggle-btn {
+                /* Layout display ပုံစံကို inline-flex ဟု သတ်မှတ်ခြင်း */
+                display: inline-flex;
+            }
+
+            /* Navigation menu link စာရင်း (ul) */
+            .site-nav-links {
+                /* Layout display ပုံစံကို none ဟု သတ်မှတ်ခြင်း */
+                display: none;
+                /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+                width: 100%;
+                /* Flex item စီစဉ်သည့် ဦးတည်ချက်ကို column သတ်မှတ်ခြင်း */
+                flex-direction: column;
+                /* Cross axis (ဒေါင်လိုက်/အလယ်) ညှိမှုကို stretch သတ်မှတ်ခြင်း */
+                align-items: stretch;
+                /* Child item များကြား အကွာအဝေးကို 4px သတ်မှတ်ခြင်း */
+                gap: 4px;
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 10px 4px 6px သတ်မှတ်ခြင်း */
+                padding: 10px 4px 6px;
+                /* ထိပ်ဘောင်မျဉ်းကို 1px solid rgba(17, 17, 17, 0.08) သတ်မှတ်ခြင်း */
+                border-top: 1px solid rgba(17, 17, 17, 0.08);
+                /* အပေါ်ဘက် အပြင်နေရာလွတ်ကို 6px သတ်မှတ်ခြင်း */
+                margin-top: 6px;
+            }
+
+            .site-nav-links.is-open {
+                /* Layout display ပုံစံကို flex ဟု သတ်မှတ်ခြင်း */
+                display: flex;
+            }
+
+            /* Nav link တစ်ခုချင်းစီ၏ စာသားပုံစံ၊ padding နှင့် transition */
+            .site-nav-links a {
+                /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+                text-align: center;
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 9px 14px သတ်မှတ်ခြင်း */
+                padding: 9px 14px;
+            }
+
+            /* ညာဘက်အစွန်ရှိ 'Let's Talk ↗' primary call-to-action ခလုတ် */
+            .site-nav-cta {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 7px 14px သတ်မှတ်ခြင်း */
+                padding: 7px 14px;
+                /* စာလုံးအရွယ်အစားကို 0.82rem သတ်မှတ်ခြင်း */
+                font-size: 0.82rem;
+            }
+
+            /* ပထမဆုံးမြင်ရမည့် Hero section ၏ ဗဟိုချက် layout နှင့် padding */
+            .hero-section {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 135px 18px 60px သတ်မှတ်ခြင်း */
+                padding: 135px 18px 60px;
+            }
+
+            /* Hero section အတွင်းရှိ စာသား group wrapper */
+            .hero-text h1 {
+                /* စာလုံးအရွယ်အစားကို 2.1rem သတ်မှတ်ခြင်း */
+                font-size: 2.1rem;
+            }
+
+            /* Hero section အတွင်းရှိ စာသား group wrapper */
+            .hero-text h2 {
+                /* စာလုံးအရွယ်အစားကို 1.25rem သတ်မှတ်ခြင်း */
+                font-size: 1.25rem;
+                /* အောက်ဘက် အပြင်နေရာလွတ်ကို 18px သတ်မှတ်ခြင်း */
+                margin-bottom: 18px;
+            }
+
+            /* Hero section အတွင်းရှိ စာသား group wrapper */
+            .hero-text p {
+                /* စာလုံးအရွယ်အစားကို 1.02rem သတ်မှတ်ခြင်း */
+                font-size: 1.02rem;
+                /* အောက်ဘက် အပြင်နေရာလွတ်ကို 26px သတ်မှတ်ခြင်း */
+                margin-bottom: 26px;
+            }
+
+            /* Hero section ရှိ pill-shaped ခလုတ်များ */
+            .hero-btn {
+                /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+                width: 100%;
+                /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+                text-align: center;
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 12px 24px သတ်မှတ်ခြင်း */
+                padding: 12px 24px;
+            }
+
+            .section-title,
+            .about-content h1,
+            /* Contact Me ခေါင်းစဉ် */
+            .contact-container h1 {
+                /* စာလုံးအရွယ်အစားကို 2.1rem သတ်မှတ်ခြင်း */
+                font-size: 2.1rem;
+                /* အောက်ဘက် အပြင်နေရာလွတ်ကို 32px သတ်မှတ်ခြင်း */
+                margin-bottom: 32px;
+            }
+
+            /* Project screenshot ပုံ၏ အမြင့်နှင့် crop ပုံစံ */
+            .project-slide-img {
+                /* အမြင့်ကို 210px သတ်မှတ်ခြင်း */
+                height: 210px;
+            }
+
+            /* Project ခေါင်းစဉ်၊ ဖော်ပြချက်နှင့် link ပါဝင်သော အောက်ပိုင်း */
+            .project-slide-body {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 18px သတ်မှတ်ခြင်း */
+                padding: 18px;
+            }
+
+            /* Project အမည် ခေါင်းစဉ် */
+            .project-slide-title {
+                /* စာလုံးအရွယ်အစားကို 1.2rem သတ်မှတ်ခြင်း */
+                font-size: 1.2rem;
+            }
+
+            /* Skills section container */
+            .skills-grid {
+                /* Grid column အရေအတွက်နှင့် အကျယ်ကို repeat(2, 1fr) သတ်မှတ်ခြင်း */
+                grid-template-columns: repeat(2, 1fr);
+                /* Child item များကြား အကွာအဝေးကို 12px သတ်မှတ်ခြင်း */
+                gap: 12px;
+            }
+
+            /* Skills section container */
+            .skill-card {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 16px သတ်မှတ်ခြင်း */
+                padding: 16px;
+            }
+
+            /* Process step ၄ ခုကို ၄ ကော်လံ grid ဖြင့် စီစဉ်ခြင်း */
+            .process-timeline {
+                /* Grid column အရေအတွက်နှင့် အကျယ်ကို 1fr သတ်မှတ်ခြင်း */
+                grid-template-columns: 1fr;
+                /* Child item များကြား အကွာအဝေးကို 24px သတ်မှတ်ခြင်း */
+                gap: 24px;
+                /* ဘယ်ဘက် အတွင်းနေရာလွတ်ကို 28px သတ်မှတ်ခြင်း */
+                padding-left: 28px;
+                /* ဘယ်ဘက်ဘောင်မျဉ်းကို 2px solid #e5e7eb သတ်မှတ်ခြင်း */
+                border-left: 2px solid #e5e7eb;
+                /* ဘယ်ဘက် အပြင်နေရာလွတ်ကို 16px သတ်မှတ်ခြင်း */
+                margin-left: 16px;
+            }
+
+            /* Process step တစ်ခုချင်းစီ၏ block */
+            .process-step {
+                /* စာသား ညှိမှုကို left သတ်မှတ်ခြင်း */
+                text-align: left;
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 0 သတ်မှတ်ခြင်း */
+                padding: 0;
+            }
+
+            /* Step နံပါတ် (01, 02, 03, 04) စက်ဝိုင်း badge */
+            .process-number {
+                /* Position ကို absolute သတ်မှတ်ခြင်း */
+                position: absolute;
+                /* ဘယ်ဘက်မှ -49px အကွာတွင် ထားခြင်း */
+                left: -49px;
+                /* အပေါ်ဘက်မှ 0 အကွာတွင် ထားခြင်း */
+                top: 0;
+                /* အကျယ်ကို 40px သတ်မှတ်ခြင်း */
+                width: 40px;
+                /* အမြင့်ကို 40px သတ်မှတ်ခြင်း */
+                height: 40px;
+                /* အပြင်ဘက် နေရာလွတ် (margin) ကို 0 သတ်မှတ်ခြင်း */
+                margin: 0;
+                /* စာလုံးအရွယ်အစားကို 0.85rem သတ်မှတ်ခြင်း */
+                font-size: 0.85rem;
+            }
+
+            /* Contact form card box */
+            .contact-container {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 24px 18px သတ်မှတ်ခြင်း */
+                padding: 24px 18px;
+            }
+
+            /* Form ပေးပို့ရန် 'Send' pill ခလုတ် */
+            .contact-submit-btn {
+                /* အကျယ်ကို 100% သတ်မှတ်ခြင်း */
+                width: 100%;
+                /* စာသား ညှိမှုကို center သတ်မှတ်ခြင်း */
+                text-align: center;
+            }
+
+            /* Footer အပေါ်ပိုင်း ၃ ကော်လံ grid layout */
+            .footer-top {
+                /* Grid column အရေအတွက်နှင့် အကျယ်ကို 1fr သတ်မှတ်ခြင်း */
+                grid-template-columns: 1fr;
+                /* Child item များကြား အကွာအဝေးကို 24px သတ်မှတ်ခြင်း */
+                gap: 24px;
+            }
+
+            /* Footer section နောက်ခံနှင့် အပေါ် border */
+            .site-footer {
+                /* အတွင်းဘက် နေရာလွတ် (padding) ကို 36px 20px 20px သတ်မှတ်ခြင်း */
+                padding: 36px 20px 20px;
+            }
+            .about-quote-card {
+                padding-left: 1px !important;
+                padding-right: 1px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+                    <!-- Navigation Bar: Glass floating dock menu နှင့် mobile toggle ခလုတ် -->
+    <header class="site-navbar" id="modernNavbar">
+        <div class="site-navbar-inner">
+            <a class="site-logo" href="#scrollspyHeading1">
+                <span class="site-logo-dot"></span>
+                <span>Mo Mo</span>
+            </a>
+
+            <ul class="site-nav-links" id="navMenu">
+                <li><a href="#scrollspyHeading1" class="active">Home</a></li>
+                <li><a href="#scrollspyHeading2">About</a></li>
+                <li><a href="#scrollspyHeading3">Projects</a></li>
+                <li><a href="#scrollspyHeading4">Skills</a></li>
+                <li><a href="#scrollspyHeading5">Processes</a></li>
+            </ul>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <a href="#contact" class="site-nav-cta">Let's Talk ↗</a>
+                <button type="button" class="nav-toggle-btn" id="navToggleBtn" aria-label="Toggle Menu">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div data-bs-spy="scroll" data-bs-target=".site-navbar" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" tabindex="0">
+
+        <!-- Hero Section: ပထမဆုံးမြင်ရမည့် မိတ်ဆက်ခေါင်းစဉ်နှင့် action ခလုတ်များ -->
+        <section id="scrollspyHeading1" class="hero-section">
+            <div class="hero-text">
+                <h1 class="hero-animate-1">Hello, I'm Mo Mo</h1>
+                <h2 class="hero-animate-2">- Junior Frontend Developer.</h2>
+                <p class="hero-animate-3">
+                    "Crafting clean, responsive web experiences<br>
+                    with a focus on smooth UI/ UX<br>
+                    and continuous growth."
+                </p>
+                <div class="hero-buttons hero-animate-4">
+                    <a href="#scrollspyHeading3" class="hero-btn">View Projects</a>
+                    <a href="#contact" class="hero-btn">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section: ကိုယ်ရေးအကျဉ်းနှင့် personal reflection quote card -->
+        <section id="scrollspyHeading2" class="about-section reveal">
+            <div class="about-content">
+                <h1>About Me!</h1>
+                <p>
+                    I'm Mo Mo, a 21-year-old junior frontend developer dedicated to crafting clean, responsive, and intuitive web interfaces. I work with HTML, CSS, JavaScript, Tailwind CSS, Firebase, and Web3Forms, while continuously growing my skills in C++ and UI design. Beyond code, I value teamwork, fast learning, and thoughtful organization in everything I take on.
+                </p>
+                <div class="about-divider"></div>
+                <div class="about-quote-card">
+                    <figure class="mb-0">
+                        <blockquote class="blockquote">
+                            <p class="mb-2" style="font-size: 1rem;">Crafting a website is like raising a kitten from day one—shaping it with care and watching it thrive with pride.</p>
+                        </blockquote>
+                        <figcaption class="blockquote-footer mb-0">
+                            <cite title="Source Title">In my personal reflection</cite>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Projects Section: ဘေးတိုက် scroll/button ဖြင့် ကြည့်နိုင်သော project slider -->
+        <section id="scrollspyHeading3" class="projects-section reveal">
+            <h1 class="section-title">My Projects</h1>
+
+            <div id="projectHorizontalSlider" class="horizontal-slider">
+
+                <div class="project-slide-item">
+                    <div class="project-slide-card">
+                        <img src="photo/bfly.png" alt="Butterfly website screenshot" class="project-slide-img">
+                        <div class="project-slide-body">
+                            <h3 class="project-slide-title">Butterfly: Where little joys take shape.</h3>
+                            <p class="project-slide-desc">
+                                A whimsical digital gift experience that lets users pen a personal note, pair it with chosen butterfly visuals and flower colors, and generate a custom link to share with somewhere special.
+                            </p>
+                            <a href="https://butterfly-jxv8.onrender.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                                Visit Website →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-slide-item">
+                    <div class="project-slide-card">
+                        <img src="photo/hiro.png" alt="For Hiro's Birthday website screenshot" class="project-slide-img">
+                        <div class="project-slide-body">
+                            <h3 class="project-slide-title">Hiro_v21.0: Happy Birthday!</h3>
+                            <p class="project-slide-desc">
+                                A dedicated birthday showcase featuring Hiro's profile highlights alongside an interactive wish wall where fans can leave birthday messages that appear right on the page.
+                            </p>
+                            <a href="https://hiro-v21-0-happy-birthday.onrender.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                                Visit Website →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-slide-item">
+                    <div class="project-slide-card">
+                        <img src="photo/cake.png" alt="CakeUniverse website screenshot" class="project-slide-img">
+                        <div class="project-slide-body">
+                            <h3 class="project-slide-title">CakeUniverse</h3>
+                            <p class="project-slide-desc">
+                                A sweet, user-friendly online cake shop where visitors can browse cake designs and prices, pick their favourite flavors, add custom text, and place orders directly through an integrated order form.
+                            </p>
+                            <a href="https://cakeuniverse.onrender.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                                Visit Website →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-slide-item">
+                    <div class="project-slide-card">
+                        <img src="photo/Screenshot (513).png" alt="Mo Mo 21st Birthday website screenshot" class="project-slide-img">
+                        <div class="project-slide-body">
+                            <h3 class="project-slide-title">Mo Mo | My Sweet 21st Birthday</h3>
+                            <p class="project-slide-desc">
+                               A simple, heartfelt person web page crafted to celebrate and remember turning 21.
+                            </p>
+                            <a href="https://momo21stbirthday.onrender.com" target="_blank" rel="noopener noreferrer" class="project-live-link">
+                                Visit Website →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="slider-controls">
+                <button type="button" class="slider-btn" id="prevProjectBtn">← Previous</button>
+                <button type="button" class="slider-btn" id="nextProjectBtn">Next →</button>
+            </div>
+        </section>
+
+        <!-- Skills Section: Frontend, database, version control နှင့် design skill card များ -->
+        <section class="skill reveal" id="scrollspyHeading4">
+            <h1 class="section-title">Skills</h1>
+            <div class="skills-grid">
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#E44D26" d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z"/><path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z"/><path fill="#EBEBEB" d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z"/><path fill="#FFF" d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z"/></svg>
+                    </div>
+                    <h3 class="skill-name">HTML5</h3>
+                    <p class="skill-role">Semantic &amp; accessible page structure</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#1572B6" d="M18.814 114.123L8.76 1.352h110.48l-10.064 112.754-45.243 12.543-45.119-12.526z"/><path fill="#33A9DC" d="M64.001 117.062l36.559-10.136 8.601-96.354H64.001v106.49z"/><path fill="#FFF" d="M64.001 51.429h18.302l1.264-14.163H64.001V23.435h34.682l-.332 3.711-3.4 38.114h-30.95V51.429z"/><path fill="#EBEBEB" d="M64.083 87.349l-.061.018-15.403-4.159-.985-11.031H33.752l1.937 21.717 28.331 7.863.063-.018V87.349z"/><path fill="#FFF" d="M81.127 64.675l-1.666 18.522-15.426 4.164v14.39l28.354-7.858.208-2.337 2.406-26.881H81.127z"/><path fill="#EBEBEB" d="M64.048 23.435v13.831H30.64l-.277-3.108-.63-7.012-.331-3.711h34.646zm-.047 27.996v13.831H48.792l-.277-3.108-.631-7.012-.33-3.711h16.447z"/></svg>
+                    </div>
+                    <h3 class="skill-name">CSS3</h3>
+                    <p class="skill-role">Modern layouts, Flexbox, Grid &amp; animations</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#F7DF1E" d="M2 2h124v124H2z"/><path fill="#000" d="M67.312 96.625c2.57 4.2 5.915 7.287 11.83 7.287 4.97 0 8.144-2.484 8.144-5.915 0-4.113-3.257-5.572-8.742-7.973l-3.001-1.287c-8.657-3.688-14.401-8.316-14.401-18.088 0-8.999 6.857-15.856 17.571-15.856 7.628 0 13.115 2.656 17.058 9.6l-9.342 6c-2.057-3.688-4.286-5.144-7.716-5.144-3.514 0-5.743 2.229-5.743 5.144 0 3.6 2.229 5.058 7.372 7.287l3.001 1.286c10.2 4.372 15.943 8.829 15.943 18.858 0 10.8-8.486 16.715-19.886 16.715-11.143 0-18.344-5.314-21.858-12.257l9.772-5.657zm-35.83 1.029c1.886 3.344 3.6 6.172 7.716 6.172 3.943 0 6.429-1.543 6.429-7.543V55.565h12v40.888c0 12.429-7.286 18.087-17.915 18.087-9.6 0-15.172-4.972-18-10.972l9.77-5.914z"/></svg>
+                    </div>
+                    <h3 class="skill-name">JavaScript</h3>
+                    <p class="skill-role">Interactive DOM &amp; dynamic web features</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#38BDF8" d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.867 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.87 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.867 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64z"/></svg>
+                    </div>
+                    <h3 class="skill-name">Tailwind CSS</h3>
+                    <p class="skill-role">Rapid utility-first custom styling</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><rect width="118" height="118" x="5" y="5" rx="22" fill="#7952B3"/><path fill="#FFF" d="M44 33h24.5c11.8 0 19.5 5.6 19.5 14.8 0 6.5-4.3 11.5-10.7 13v.4c8.3 1.2 13.7 6.8 13.7 14.7 0 10.6-8.6 17.1-22.1 17.1H44V33zm12.3 24.6h10.2c6.3 0 10.1-3.1 10.1-8 0-4.9-3.6-7.7-9.8-7.7H56.3v15.7zm0 26.3h11.3c7.1 0 11.2-3.2 11.2-8.7 0-5.4-4.2-8.5-11.5-8.5H56.3v17.2z"/></svg>
+                    </div>
+                    <h3 class="skill-name">Bootstrap</h3>
+                    <p class="skill-role">Responsive grid systems &amp; UI components</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#FFA000" d="M24.2 102.4L39.6 13.5c.4-2.4 3.6-3.1 4.9-1l15.6 28.8-35.9 61.1z"/><path fill="#F57C00" d="M103.8 102.4L91.3 25.8c-.4-2.3-3.3-3.2-4.9-1.5L24.2 102.4l37.4 20.9c1.5.8 3.3.8 4.8 0l37.4-20.9z"/><path fill="#FFCA28" d="M74.4 50.8L60.1 41.3 24.2 102.4l50.2-51.6z"/></svg>
+                    </div>
+                    <h3 class="skill-name">Firebase</h3>
+                    <p class="skill-role">Firestore database &amp; web hosting</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><path fill="#F05032" d="M124.737 58.378L69.621 3.264c-3.172-3.174-8.32-3.174-11.497 0L46.68 14.71l14.518 14.518c3.375-1.139 7.243-.375 9.932 2.314 2.703 2.706 3.461 6.607 2.294 9.993l13.992 13.993c3.385-1.167 7.292-.413 9.994 2.295 3.78 3.777 3.78 9.9 0 13.679-3.78 3.78-9.901 3.78-13.683 0-2.842-2.844-3.545-7.019-2.105-10.521l-13.05-13.05-.002 34.342a9.67 9.67 0 0 1 2.559 1.825c3.778 3.777 3.778 9.9 0 13.683-3.779 3.777-9.904 3.777-13.679 0-3.778-3.782-3.778-9.905 0-13.683a9.65 9.65 0 0 1 3.167-2.11V47.333a9.58 9.58 0 0 1-3.167-2.111c-2.862-2.86-3.551-7.06-2.083-10.576L36.56 20.333 3.264 53.627c-3.175 3.177-3.175 8.325 0 11.5l55.117 55.114c3.174 3.174 8.32 3.174 11.499 0l54.858-54.858c3.174-3.176 3.174-8.327-.001-11.505z"/></svg>
+                    </div>
+                    <h3 class="skill-name">Git &amp; GitHub</h3>
+                    <p class="skill-role">Version control &amp; project deployment</p>
+                </div>
+                <div class="skill-card reveal">
+                    <div class="skill-icon-box">
+                        <svg width="26" height="26" viewBox="0 0 128 128" aria-hidden="true"><defs><linearGradient id="canvaGrad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#00C4CC"/><stop offset="100%" stop-color="#7D2AE8"/></linearGradient></defs><circle cx="64" cy="64" r="58" fill="url(#canvaGrad)"/><path fill="#FFF" d="M77.5 76.2c-3.8 5.4-9.3 8.8-15.6 8.8-9.8 0-16.9-7.6-16.9-18.8 0-12.7 8.8-23.2 20.3-23.2 7.2 0 12.2 3.9 12.2 9.4 0 3.7-2.4 6.2-5.5 6.2-2.6 0-4.4-1.6-4.4-3.8 0-1.4.8-2.6 2.1-3.3-.9-1.4-2.6-2.2-4.8-2.2-6.6 0-11.5 7.2-11.5 16.4 0 7.5 4.3 12.2 10.6 12.2 4.7 0 8.8-2.4 11.9-6.5l1.6 4.8z"/></svg>
+                    </div>
+                    <h3 class="skill-name">Canva</h3>
+                    <p class="skill-role">UI mockups, visual assets &amp; graphics</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- My Process Section: ပရောဂျက်တစ်ခု တည်ဆောက်ပုံ အဆင့် (၀၁ - ၀၄) -->
+        <section id="scrollspyHeading5" class="process-section reveal">
+            <h1 class="section-title">My Process</h1>
+            <div class="process-timeline">
+                <div class="process-step reveal">
+                    <div class="process-number">01</div>
+                    <h3 class="process-title">Visualize</h3>
+                    <p class="process-desc">Mapping out the entire project from start to finish before coding.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-number">02</div>
+                    <h3 class="process-title">UI Design</h3>
+                    <p class="process-desc">Structuring the layout framework and crafting a clean UI design.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-number">03</div>
+                    <h3 class="process-title">Clean Code</h3>
+                    <p class="process-desc">Turning the design into neat, responsive code with care.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="process-number">04</div>
+                    <h3 class="process-title">Go Live</h3>
+                    <p class="process-desc">Deploying the finished website cleanly on GitHub and Render.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section: Web3Forms API သုံး message ပို့ရန် contact form -->
+        <section class="contact-section reveal" id="contact">
+            <div class="contact-container">
+                <h1>Contact Me</h1>
+                <p class="contact-intro">
+                    Have a project in mind or want to discuss an opportunity? Send a message below or email me directly at <a href="mailto:chimo752005@gmail.com" class="contact-email-link">chimo752005@gmail.com</a>
+                </p>
+                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="post">
+                    <input type="hidden" name="access_key" value="46b63192-4d42-4f24-a24b-0330ccfb0f4f">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Your Name</label>
+                        <input type="text" id="name" name="name" class="form-input" placeholder="Your name or company" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Your Email</label>
+                        <input type="email" id="email" name="email" class="form-input" placeholder="example@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea name="message" id="message" rows="4" class="form-textarea" placeholder="Write message..." required></textarea>
+                    </div>
+                    <button type="submit" class="contact-submit-btn">Send</button>
+                    <p class="form-status" id="formStatus" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer Section: Brand bio, quick links, social links နှင့် copyright -->
+        <footer class="site-footer">
+            <div class="footer-container">
+                <div class="footer-top">
+                    <div>
+                        <div class="footer-brand">Mo Mo</div>
+                        <p class="footer-bio">
+                            Clean, responsive web interfaces crafted with care.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h3 class="footer-heading">Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><a href="#scrollspyHeading2">About Me</a></li>
+                            <li><a href="#scrollspyHeading3">My Projects</a></li>
+                            <li><a href="#scrollspyHeading4">Skills</a></li>
+                            <li><a href="#scrollspyHeading5">My Process</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="footer-heading">Stay Connected</h3>
+                        <div class="social-icons">
+                            <a href="https://github.com/MoMo-7-space" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                            </a>
+                            <a href="https://www.linkedin.com/in/mo-mo-658915455" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </a>
+                            <a href="https://www.facebook.com/share/1DkusC7iKL/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/momo_7.zip?gwpx=MWJ6NmQ3b2d6Y2dseA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    &copy; 2026 Momo. All rights reserved.
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script>
+        const sliderEl = document.getElementById("projectHorizontalSlider");
+        const prevBtn = document.getElementById("prevProjectBtn");
+        const nextBtn = document.getElementById("nextProjectBtn");
+
+        function goNextSlide() {
+            const maxScrollLeft = sliderEl.scrollWidth - sliderEl.clientWidth;
+            if (sliderEl.scrollLeft >= maxScrollLeft - 10) {
+                sliderEl.scrollTo({ left: 0, behavior: "smooth" });
+            } else {
+                sliderEl.scrollBy({ left: sliderEl.clientWidth, behavior: "smooth" });
+            }
+        }
+
+        function goPrevSlide() {
+            if (sliderEl.scrollLeft <= 10) {
+                sliderEl.scrollTo({ left: sliderEl.scrollWidth, behavior: "smooth" });
+            } else {
+                sliderEl.scrollBy({ left: -sliderEl.clientWidth, behavior: "smooth" });
+            }
+        }
+
+        nextBtn.addEventListener("click", goNextSlide);
+        prevBtn.addEventListener("click", goPrevSlide);
+    </script>
+
+    <script>
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry, idx) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add("is-visible");
+                    }, idx * 70);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        revealElements.forEach((el) => revealObserver.observe(el));
+    </script>
+
+    <script>
+        const contactForm = document.getElementById("contactForm");
+        const formStatus = document.getElementById("formStatus");
+
+        contactForm.addEventListener("submit", async function (event) {
+            event.preventDefault();
+            formStatus.textContent = "Sending...";
+            formStatus.className = "form-status";
+
+            const formData = new FormData(contactForm);
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: "post",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    formStatus.className = "form-status success";
+                    formStatus.textContent = "Thank you!";
+                    contactForm.reset();
+                } else {
+                    formStatus.className = "form-status error";
+                    formStatus.textContent = result.message || "Could not send message. Please try again.";
+                }
+            } catch (error) {
+                formStatus.className = "form-status error";
+                formStatus.textContent = "Error and try again.";
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script>
+        const navToggleBtn = document.getElementById("navToggleBtn");
+        const navMenu = document.getElementById("navMenu");
+        const navLinks = document.querySelectorAll(".site-nav-links a");
+
+        if (navToggleBtn && navMenu) {
+            navToggleBtn.addEventListener("click", () => {
+                navMenu.classList.toggle("is-open");
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    navMenu.classList.remove("is-open");
+                });
+            });
+        }
+
+        const sections = document.querySelectorAll("section[id]");
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 140;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${current}`) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
